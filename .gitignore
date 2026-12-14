@@ -1,0 +1,42 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# dsh local state
+.dsh/
+/tools/dsh-codex-provider.yml
+/tools/probe/probe_ca.crt
+__pycache__/
+*.pyc
+
+# node / phaser
+node_modules/
+dist/
+
+# godot
+.godot/
+*.translation
+
+# builds
+build/
+builds/
+export/
+exports/
+*.pck
+*.app
+
+# comfyui / model weights
+models/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+
+# editor / os
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

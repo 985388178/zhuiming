@@ -1,0 +1,51 @@
+name: Windows toolchain probe
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'tools/probe/**'
+      - 'tools/*_pc.py'
+      - '.github/workflows/pc-probe.yml'
+  pull_request:
+    paths:
+      - 'tools/probe/**'
+      - 'tools/*_pc.py'
+      - '.github/workflows/pc-probe.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install verified portable tools
+        run: python -I -B tools/setup_pc.py --git
+      - name: Test script, data pack and Windows release
+        timeout-minutes: 8
+        run: python -I -B tools/check_pc.py
+      - name: Keep probe logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: probe-logs
+          path: |
+            build/checks/*.log
+            build/checks/*.console.txt
+          retention-days: 3
+          if-no-files-found: warn
+      - name: Keep verified probe only
+        if: success()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: toolchain-probe-windows-x64
+          path: |
+            build/windows/probe.exe
+            build/windows/probe.pck
+          if-no-files-found: error
+          retention-days: 3
