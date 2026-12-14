@@ -60,6 +60,7 @@ def install(root, package, target, files=None):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--git', action='store_true', help='Also install MinGit')
+    p.add_argument('--editor-only', action='store_true', help='Skip export templates for import tests')
     opts = p.parse_args()
     root = Path(__file__).resolve().parents[2] / 'pc-kit'
     hosted = os.getenv('GITHUB_ACTIONS') == 'true' and os.getenv('RUNNER_ENVIRONMENT') == 'github-hosted'
@@ -69,8 +70,10 @@ def main():
     if opts.git:
         install(root, GIT, 'git')
     install(root, EDITOR, 'godot')
-    install(root, TEMPLATES, f'godot/editor_data/export_templates/{VERSION}.stable',
-            ['version.txt', 'windows_debug_x86_64.exe', 'windows_release_x86_64.exe'])
+    if not opts.editor_only:
+        install(root, TEMPLATES, f'godot/editor_data/export_templates/{VERSION}.stable',
+                ['version.txt', 'windows_debug_x86_64.exe', 'windows_release_x86_64.exe'])
+    (root / 'godot/editor_data').mkdir(exist_ok=True)
 
     ca = root / 'git/ucrt64/etc/ssl/certs/ca-bundle.crt'
     if ca.is_file():

@@ -28,6 +28,13 @@ exports/
 *.pck
 *.app
 
+# persistent local art, never auto-publish generated candidates
+/art/local/
+/art/batches/*.private.json
+/art/runtime.json
+/pc-kit/
+*.onnx
+
 # comfyui / model weights
 models/
 *.safetensors

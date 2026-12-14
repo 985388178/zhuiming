@@ -1,0 +1,51 @@
+name: Art pipeline checks
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'art/**'
+      - 'art.cmd'
+      - 'tools/*art*.py'
+      - 'tools/art_env.ps1'
+      - 'tools/art_probe/**'
+      - 'tools/requirements-art-ci.txt'
+      - 'tools/setup_pc.py'
+      - '.github/workflows/art-tests.yml'
+  pull_request:
+    paths:
+      - 'art/**'
+      - 'art.cmd'
+      - 'tools/*art*.py'
+      - 'tools/art_env.ps1'
+      - 'tools/art_probe/**'
+      - 'tools/requirements-art-ci.txt'
+      - 'tools/setup_pc.py'
+      - '.github/workflows/art-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  art:
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+          architecture: x64
+      - name: Install verified test dependencies
+        run: >-
+          python -m pip install --only-binary=:all: --require-hashes -r tools/requirements-art-ci.txt
+      - name: Offline unit tests (no GPU, checkpoint or ComfyUI)
+        timeout-minutes: 3
+        run: python -I -B -m unittest discover -s tools -p 'test_art*.py' -v
+      - name: Install verified Godot editor without export templates
+        run: python -I -B tools/setup_pc.py --git --editor-only
+      - name: Check real Godot import and wrong-size rejection
+        timeout-minutes: 5
+        run: python -I -B tools/check_art_import.py

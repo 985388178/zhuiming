@@ -1,0 +1,11 @@
+{
+  "size": 128,
+  "matte": "u2netp",
+  "style": "masterpiece, best quality, very aesthetic, safe, no humans, (single fantasy inventory item:1.25), one small round glass potion bottle with a cork stopper, thick gold band around the neck, detailed glass reflections, jewel tones, polished brass, thick dark navy outline, cel shaded game icon, frontal view, upper left highlights, centered composition, full object in view, ample margins, (isolated on plain pure white background:1.45), simple background",
+  "negative": "text, letters, logo, watermark, signature, label, border, frame, scenery, hands, character, person, human, multiple bottles, extra objects, plants, tabletop, cast shadow, floor, cropped, outside frame, particles, sparkles outside bottle, checkerboard, realistic photo, nsfw",
+  "items": [
+    {"id": "tide", "floor_for": "230795fb8a017430644009fb", "floor_y": 731, "subject": "(turquoise blue liquid:1.35), blue gemstone", "seed": 641302},
+    {"id": "ember", "floor_for": "ffa3ab2c8e1653146782c3cb", "floor_y": 503, "subject": "(ruby red liquid:1.35), red gemstone", "seed": 641302},
+    {"id": "moss", "floor_for": "03e129ab92500f2d4c1de4ef", "floor_y": 770, "subject": "(emerald green liquid:1.35), green gemstone", "seed": 641302}
+  ]
+}

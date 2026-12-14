@@ -1,0 +1,7 @@
+{
+  "size": 128,
+  "matte": "paper",
+  "style": "masterpiece, best quality, safe, no humans, solo object, game inventory icon, thick dark green outline, hand painted, simple cel shading, crisp silhouette, upper left highlights, centered full object, lots of empty margin around the object, isolated on pure white background, white background",
+  "negative": "text, watermark, signature, label, multiple objects, border, frame, human, person, fingers, ornate background, desk, ground, shadow, reflections, outside of frame, cropped, sparkles, nsfw",
+  "items": [{"id": "leaf", "crop_for": "7e55e61b3ac7b95b025145aa", "crop": [329, 215, 526, 657], "subject": "one single emerald green leaf with golden veins and a short stem, botanical illustration, tilted diagonally", "seed": 34702}]
+}

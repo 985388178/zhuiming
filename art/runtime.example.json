@@ -1,0 +1,7 @@
+{
+  "checkpoint": "Q:/AI/ComfyUI/models/checkpoints/REPLACE_WITH_LOCAL_MODEL.safetensors",
+  "sha256": "REPLACE_WITH_MODEL_SHA256_LOWERCASE",
+  "files": {
+    "u2netp.onnx": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8"
+  }
+}

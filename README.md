@@ -1,8 +1,17 @@
 # zhuiming · Windows 工具链
 
 [![Windows toolchain probe](https://github.com/985388178/zhuiming/actions/workflows/pc-probe.yml/badge.svg)](https://github.com/985388178/zhuiming/actions/workflows/pc-probe.yml)
+[![Art pipeline checks](https://github.com/985388178/zhuiming/actions/workflows/art-tests.yml/badge.svg)](https://github.com/985388178/zhuiming/actions/workflows/art-tests.yml)
 
-这是 Godot 4.7.2 / GDScript 的 Windows x64 工程起点。仓库当前只验证开发工具、自动测试和打包，不包含可玩的游戏。检测工程与将来的游戏代码相互独立。
+这是面向 Windows x64 的 Godot 4.7.2 / GDScript 工程起点，包含游戏工具链、ComfyUI 图标流水线和自动测试，尚不含可玩游戏。检测工程与将来的游戏代码相互独立。
+
+## 自动测试
+
+[美术检查](.github/workflows/art-tests.yml) 使用合成图片和模拟接口，无需本机模型、GPU 或私人配置。单元测试通过后，真实 Godot 编辑器会先拒绝错误尺寸，再导入两张 64×64 RGBA 图标并逐像素核对透明度。参见[复现方法](art/README.md#自动化测试)。
+
+## Q 盘游戏美术
+
+双击 [art.cmd](art.cmd) 或运行 `./art.cmd verify sample`。入口读取现有 `Q:\AI\paths.ps1`，复用云电脑 Z 盘预装 Python 和 8188 主服务；未启动时调用现有 `start_project.ps1`。模型、工作流、原图和成品保存在 Q 盘。无需另装 ComfyUI。详见[美术流水线与重启指南](art/README.md)。
 
 ## 获取自动构建
 
